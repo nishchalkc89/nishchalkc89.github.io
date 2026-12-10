@@ -1,6 +1,7 @@
 import {
-  SITE_URL, articleBySlug, caseStudies, imageOf, projectBySlug, serviceBySlug, urls, articles, services,
+  PORTRAIT, SITE_URL, articleBySlug, caseStudies, imageOf, projectBySlug, serviceBySlug, urls, articles, services,
 } from './index';
+import { site } from '@/data/site';
 
 export type PageMeta = {
   title: string;
@@ -48,6 +49,30 @@ export const getPageMeta = (rawPath: string): PageMeta => {
   if (path === '/') return HOME;
 
   const [, section, slug] = path.split('/');
+
+  if (section === 'about' && !slug) {
+    const canonical = abs(urls.about);
+    const portrait = {
+      '@type': 'ImageObject', contentUrl: abs(PORTRAIT), url: abs(PORTRAIT), width: 1100, height: 1467,
+      caption: 'Nishchal KC, blockchain engineer and full-stack developer from Nepal',
+    };
+    return {
+      title: 'Nishchal KC: Photo, Background and Work | About',
+      description: 'About Nishchal KC, a blockchain engineer and full-stack developer from Nepal: photo, education, projects and official profiles.',
+      canonical, image: abs(PORTRAIT), type: 'website',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical, primaryImageOfPage: portrait,
+          mainEntity: {
+            '@type': 'Person', '@id': SITE_URL + '/#person', name: 'Nishchal KC', url: SITE_URL + '/', image: portrait,
+            jobTitle: 'Blockchain Engineer & Full-Stack Developer',
+            sameAs: [site.github, site.linkedin, site.x, site.instagram, site.facebook, site.tiktok],
+          },
+        },
+        crumbs([['Home', '/'], ['About', urls.about]]),
+      ],
+    };
+  }
 
   if (section === 'services') {
     const s = serviceBySlug(slug);

@@ -4,6 +4,7 @@ import articlesJson from './articles.json';
 import { projects as legacyProjects } from '@/data/site';
 
 export const SITE_URL = 'https://nishchalkc.com.np';
+export const PORTRAIT = '/nishchal-kc-blockchain-developer-nepal.jpg';
 
 export type Service = (typeof servicesJson)[number];
 export type CaseStudy = (typeof projectsJson)[number] & { note?: string };
@@ -34,6 +35,7 @@ export const urls = {
   project: (slug: string) => `/projects/${slug}/`,
   article: (slug: string) => `/blog/${slug}/`,
   blog: '/blog/',
+  about: '/about/',
 };
 
 export const formatDate = (iso: string) =>
@@ -42,6 +44,7 @@ export const formatDate = (iso: string) =>
 /** every page that gets its own prerendered HTML file */
 export const allRoutes = (): string[] => [
   '/',
+  urls.about,
   ...services.map((s) => urls.service(s.slug)),
   ...caseStudies.map((p) => urls.project(p.slug)),
   urls.blog,

@@ -32,6 +32,11 @@ function withMeta(html, m, bodyHtml) {
   html = metaTag(html, 'name', 'twitter:title', m.title);
   html = metaTag(html, 'name', 'twitter:description', m.description);
   html = metaTag(html, 'name', 'twitter:image', m.image);
+  if (m.image.endsWith('nepal.jpg')) {
+    html = metaTag(html, 'property', 'og:image:width', '1100');
+    html = metaTag(html, 'property', 'og:image:height', '1467');
+    html = metaTag(html, 'property', 'og:image:alt', 'Nishchal KC');
+  }
   // the home page's structured data is replaced by this page's own
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
   const ld = m.jsonLd.map((o) => `<script type="application/ld+json" data-page-ld="1">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n    ');
@@ -67,6 +72,13 @@ const imageOfRoute = (r) => {
   if (section === 'projects') {
     const p = caseStudies.find((x) => x.slug === slug);
     return { loc: abs(imageOf(slug)), title: `${p.title} website`, caption: `${p.title}, a project built by Nishchal KC` };
+  }
+  if (section === 'about') {
+    return {
+      loc: abs('/nishchal-kc-blockchain-developer-nepal.jpg'),
+      title: 'Nishchal KC',
+      caption: 'Nishchal KC, blockchain engineer and full-stack developer from Nepal',
+    };
   }
   return null;
 };

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Section } from '@/components/Chain';
 import { Reveal } from '@/components/Reveal';
 import { site } from '@/data/site';
@@ -19,7 +20,8 @@ export const About = () => (
             <img
               src="/nishchal-kc-blockchain-developer-nepal.jpg"
               alt="Nishchal KC, blockchain and full-stack developer from Nepal, in his graduation gown"
-              loading="lazy"
+              width={1100}
+              height={1467}
               className="aspect-[4/5] w-full rounded-[1.1rem] object-cover object-top"
             />
           </div>
@@ -52,6 +54,10 @@ export const About = () => (
             so one person owns the whole thing.
           </p>
         </Reveal>
+
+        <Link to="/about/" className="mt-6 inline-block text-sm font-semibold text-accent hover:underline">
+          More about Nishchal KC →
+        </Link>
 
         <Reveal delay={0.15} className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-4">
           {facts.map(([a, b]) => (

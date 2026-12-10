@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { ThemeProvider } from "next-themes";
 import ServicePage from "./components/pages/ServicePage";
+import AboutPage from "./components/pages/AboutPage";
 import ProjectPage from "./components/pages/ProjectPage";
 import { BlogIndex, BlogPost } from "./components/pages/BlogPages";
 
@@ -9,6 +10,7 @@ import { BlogIndex, BlogPost } from "./components/pages/BlogPages";
 export const render = (path: string): string => {
   const [, section, slug] = path.split("/");
   const page =
+    section === "about" ? <AboutPage /> :
     section === "services" ? <ServicePage slug={slug} /> :
     section === "projects" ? <ProjectPage slug={slug} /> :
     section === "blog" && slug ? <BlogPost slug={slug} /> :

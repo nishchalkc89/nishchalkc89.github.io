@@ -28,7 +28,7 @@ const columns: { title: string; links: { name: string; href: string; external?: 
     title: 'About me',
     links: [
       { name: 'Home', href: '/#top' },
-      { name: 'About', href: '/#about' },
+      { name: 'About', href: '/about/', internal: true },
       { name: 'Projects', href: '/#work' },
       { name: 'Toolbox', href: '/#stack' },
       { name: 'Education', href: '/#experience' },

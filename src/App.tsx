@@ -13,6 +13,8 @@ const ProjectPage = lazy(() => import("./components/pages/ProjectPage"));
 const BlogPages = lazy(() => import("./components/pages/BlogPages").then((m) => ({ default: m.BlogIndex })));
 const BlogPostPage = lazy(() => import("./components/pages/BlogPages").then((m) => ({ default: m.BlogPost })));
 
+const AboutPage = lazy(() => import("./components/pages/AboutPage"));
+
 const queryClient = new QueryClient();
 
 const Service = () => <ServicePage slug={useParams().slug ?? ""} />;
@@ -45,6 +47,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/services/:slug" element={<Service />} />
             <Route path="/projects/:slug" element={<Project />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/blog" element={<BlogPages />} />
             <Route path="/blog/:slug" element={<Post />} />
             <Route path="*" element={<NotFound />} />

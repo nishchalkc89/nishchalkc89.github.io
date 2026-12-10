@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Breadcrumb, CtaBand, H2, PageShell } from './PageShell';
-import { articleBySlug, articles, formatDate, serviceBySlug, urls } from '@/content';
+import { PORTRAIT, articleBySlug, articles, formatDate, serviceBySlug, urls } from '@/content';
 import NotFound from '@/pages/NotFound';
 
 export const BlogIndex = () => (
@@ -39,8 +39,9 @@ export const BlogPost = ({ slug }: { slug: string }) => {
       <article className="wrap max-w-3xl pb-20">
         <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'Blog', href: urls.blog }, { name: a.title }]} />
         <h1 className="text-4xl leading-[1.1] md:text-5xl text-balance">{a.title}</h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          By <a href="/" className="text-foreground hover:text-accent">Nishchal KC</a> · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.minutes} min read
+        <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
+          <img src={PORTRAIT} alt="Nishchal KC" width={40} height={40} className="mr-2 h-10 w-10 rounded-full object-cover object-top" />
+          By <Link to="/about/" className="text-foreground hover:text-accent">Nishchal KC</Link> · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.minutes} min read
         </p>
         <p className="mt-8 text-lg leading-relaxed md:text-xl md:leading-relaxed">{a.intro}</p>
 

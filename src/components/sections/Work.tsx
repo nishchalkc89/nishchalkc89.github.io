@@ -38,7 +38,7 @@ const Row = ({ p, i }: { p: Project; i: number }) => {
               Case study <ArrowRight className="h-4 w-4" />
             </Link>
             {p.live ? (
-              <a href={p.live} target="_blank" rel="noopener noreferrer" className="group/btn inline-flex h-12 items-center gap-2 rounded-full border border-foreground/15 px-6 text-sm font-semibold on-grad transition-transform hover:scale-[1.04]">
+              <a href={p.live} target="_blank" rel="noopener noreferrer" className="group/btn inline-flex h-12 items-center gap-2 rounded-full border border-foreground/20 px-6 text-sm font-semibold transition-colors hover:border-accent hover:text-accent">
                 Visit site <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
               </a>
             ) : (
